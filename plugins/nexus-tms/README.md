@@ -1,6 +1,6 @@
 # Nexus TMS for Claude
 
-Work with **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker** live tracking from Claude. The plugin connects Claude to the Nexus connector (`https://nexus.tiltgroup.com/api/mcp`) and adds step-by-step workflows:
+Work with **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker** live tracking from Claude. The plugin connects Claude to the Nexus connector and adds step-by-step workflows:
 
 - **Find loads** by status, customer, carrier, lane, dates, open alerts or coverage.
 - **Track a load** and get its live position, ETA and delays from iTracker.
@@ -9,18 +9,10 @@ Work with **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker** live t
 - **Check a carrier** for signs of fraud, double brokering or cargo-theft risk.
 - **Compare LTL quotes** and check lane pricing; booking stays in Nexus.
 
-## Setup
+## Before you start
 
-In Claude Code:
-
-```
-/plugin install nexus-tms --marketplace tiltgroup/nexus-connector
-```
-
-In Claude on the web or desktop, add the connector `https://nexus.tiltgroup.com/api/mcp` under **Settings → Connectors**, or ask your organization owner to add it for everyone.
-
-- You need a Nexus user account. The first time Claude uses the connector, sign in with it on the Nexus login page; Claude never sees your password.
-- An administrator in your company with the **Manage Integrations** permission must turn on **Allow MCP connection** in Nexus under **Workspace settings → Connections → MCP**.
+- You need a Nexus user account. The first time Claude uses the connector, sign in on the Nexus login page; Claude never sees your password.
+- An administrator in your company with the Manage Integrations permission must allow MCP connections for your company in Nexus.
 
 ## How it behaves
 
@@ -30,6 +22,4 @@ In Claude on the web or desktop, add the connector `https://nexus.tiltgroup.com/
 
 ## Privacy and support
 
-- Privacy policy: https://tilt.ai/privacy-policy
-- Support: https://tilt.ai/
-- Source and other assistants: https://github.com/tiltgroup/nexus-connector
+The privacy policy and the source are linked from this plugin's listing. For support, contact your Tilt Group account manager.

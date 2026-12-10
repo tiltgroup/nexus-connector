@@ -61,6 +61,6 @@
   },
   "publication": {
     "countries": [],
-    "release_notes": "Nexus TMS 0.5.8 is read-only in ChatGPT: the Nexus connector offers ChatGPT only its search, describe and query tools, one per gateway, each with read-only annotations. Includes five workflows for load search, tracking, alert review, carrier-risk assessment and comparing LTL quotes."
+    "release_notes": "Nexus TMS 0.5.9 is read-only in ChatGPT: the Nexus connector offers ChatGPT only its search, describe and query tools, one per gateway, each with read-only annotations. Includes five workflows for load search, tracking, alert review, carrier-risk assessment and comparing LTL quotes."
   }
 }
