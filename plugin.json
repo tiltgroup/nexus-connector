@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nexus-tms",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "description": "Ask about Nexus, the freight brokerage TMS, and iTracker live tracking from your AI assistant: find and track loads, review alerts, check carriers for risk and compare LTL quotes. Read-only in ChatGPT.",
   "author": {
     "name": "Tilt Group",
