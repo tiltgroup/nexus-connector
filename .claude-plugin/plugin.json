@@ -1,7 +1,7 @@
 {
   "name": "nexus-tms",
   "displayName": "Nexus TMS",
-  "description": "Work with Nexus, the freight brokerage TMS, and iTracker live tracking from Claude: find and track loads, triage alerts, create loads, and quote and book LTL shipments.",
+  "description": "Work with Nexus, the freight brokerage TMS, and iTracker live tracking from Claude: find and track loads, triage alerts, create loads, and request and compare LTL quotes.",
   "version": "0.5.0",
   "author": {
     "name": "Tilt Group"

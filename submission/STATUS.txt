@@ -20,7 +20,7 @@ Prepared
   Publisher: Tilt Group, confirmed by owner; verified Portal identity not checked.
   Countries: [] explicitly means no country restrictions, as requested.
   Commerce: false, based on owner's statement that no purchases/payments occur.
-  Existing LTL booking behavior is preserved; confirm this declaration in Portal review.
+  LTL booking is not offered: production allows no booking mutation, so the plugin only requests and compares quotes.
   Release notes, three review prompts, five positive and three negative case definitions
   are embedded in the generated plugin.json, not just this document.
   Six existing skills and two PNG icons retained.
@@ -46,13 +46,15 @@ Listing URLs — resolve before submission
   passed the Nexus product-page requirement. Confirm a public Nexus product URL.
   supportURL currently uses the same homepage; a working Nexus support route has
   not been verified. Confirm a support page with contact/help details.
-  https://tilt.ai/privacy-policy is accessible and includes both Privacy Policy
-  and Terms and Conditions, under Tilt Inc. Confirm applicability to Nexus and
-  the Tilt Group publisher identity before using it for termsOfServiceURL.
-  Privacy coverage remains unverified for shipment/customer/carrier data, driver
-  location and contact details, data sent to the assistant provider, retention,
-  deletion and support arrangements. Confirm actual practices before revising policy.
-  No invented URLs or unpublished policy text have been added.
+  Privacy URL verified publicly accessible on 2026-11-12:
+  https://tilt.ai/nexus-chatgpt-privacy-policy
+  The published policy explicitly covers this connector, identifies Tilt Group,
+  Inc., and describes data flow, recipients, token handling, retention, deletion,
+  rights, security and processing locations. plugin.json now uses this URL.
+  This verifies published content, not that backend behavior matches every claim.
+  The policy links to https://tilt.ai/privacy-policy#terms-conditions, but connector
+  applicability of those terms is still unconfirmed and termsOfServiceURL is absent.
+  Reconcile the selected verified publisher identity with the policy's legal name.
 
 Demo preparation — next after listing facts
   Use the existing development installation, with a dedicated test account and

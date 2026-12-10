@@ -29,6 +29,6 @@ In the ChatGPT desktop app you can also add this repository as a plugin marketpl
 
 ## Using it
 
-Pick **Nexus TMS** from the tools menu in a chat, or just ask about your loads. ChatGPT describes every change and asks for your confirmation before it creates, updates, books or resolves anything.
+Pick **Nexus TMS** from the tools menu in a chat, or just ask about your loads. ChatGPT describes every change and asks for your confirmation before it creates, updates or resolves anything.
 
 The broker you sign in with must have **Allow MCP connection** turned on in Nexus, under **Workspace settings → Connections → MCP**.

@@ -61,6 +61,6 @@
   },
   "publication": {
     "countries": [],
-    "release_notes": "Prepares Nexus TMS 0.5.0 for public review with corrected assistant-neutral metadata, freight operations categorization, review prompts and test cases. Includes six workflows for load search, tracking, alerts, load creation, carrier-risk assessment and LTL quotes/bookings."
+    "release_notes": "Prepares Nexus TMS 0.5.0 for public review with corrected assistant-neutral metadata, freight operations categorization, review prompts and test cases. Includes six workflows for load search, tracking, alerts, load creation, carrier-risk assessment and comparing LTL quotes."
   }
 }
