@@ -14,7 +14,7 @@ Connect your AI assistant to **Nexus**, the freight brokerage TMS, and **iTracke
 | Assistant | Status | Who sets it up | Guide |
 |---|---|---|---|
 | Claude (web, desktop, Claude Code) | Pilot | You, or your Claude organization owner | [Claude](docs/claude.md) |
-| ChatGPT (paid plans) | Pilot | You, or your ChatGPT workspace admin | [ChatGPT](docs/chatgpt.md) |
+| ChatGPT (paid plans) | Pilot, read-only | You, or your ChatGPT workspace admin | [ChatGPT](docs/chatgpt.md) |
 | Gemini Enterprise | Planned | Your Gemini Enterprise admin | [Gemini](docs/gemini.md) |
 
 In Claude Code, install the plugin with:
@@ -30,7 +30,7 @@ Every assistant connects to the same Nexus connector, a remote MCP server at `ht
 - You need a Nexus user account.
 - An administrator in your company with the **Manage Integrations** permission must turn on **Allow MCP connection** in Nexus under **Workspace settings → Connections → MCP**. Until then, the connector refuses requests.
 - The assistant acts **as you**. Every request runs with your own Nexus permissions, so it can see and change only what you could in Nexus yourself. You sign in on the Nexus login page; the assistant never sees your password.
-- iTracker data is read-only through the connector.
+- iTracker data is read-only through the connector. In ChatGPT, Nexus is read-only too.
 - The assistant describes every change and asks for your confirmation before it creates, updates, books or resolves anything.
 
 To disconnect your assistant, remove the Nexus connector in its settings (in Claude: **Settings → Connectors**). An administrator can turn **Allow MCP connection** off at any time, which stops every assistant in your company from reaching Nexus.
@@ -49,9 +49,10 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 |---|---|
 | `plugins/nexus-tms/` | The Claude plugin: its manifest, `.mcp.json` and the workflows in `skills/`, one `SKILL.md` per workflow and the single source for every assistant. The Claude directory reviews only this folder. |
 | `.claude-plugin/marketplace.json` | The Claude plugin marketplace, pointing at `plugins/nexus-tms`. |
-| `plugin.json`, `mcp.json`, `assets/`, `.agents/` | The ChatGPT plugin and plugin marketplace. |
+| `plugin.json`, `mcp.json`, `assets/` | The ChatGPT plugin. Its package takes the skills from `plugins/nexus-tms/skills`, leaving out create-load. |
+| `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). |
 | `docs/` | Setup guides per assistant. |
-| `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, one zip per skill, and one instructions file for Gemini. |
+| `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, the OpenAI submission archive, one zip per skill, and one instructions file for Gemini. |
 
 Each [release](https://github.com/tiltgroup/nexus-connector/releases) has those downloads attached, so nobody has to build anything.
 

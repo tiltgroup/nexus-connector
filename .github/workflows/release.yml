@@ -13,8 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Kept here, not in a script: the Claude plugin directory refuses script files
-      # from organizations it hasn't verified.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Build downloads
         shell: bash
         run: |
@@ -49,16 +51,22 @@ jobs:
             printf '\n' >> "$instructions"
           done
 
-          # ChatGPT reads the skills from skills/ at the root of its package.
+          # ChatGPT reads the skills from skills/ at the root of its package. It is read-only, so create-load is left out.
           zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json assets LICENSE
-          (cd plugins/nexus-tms && zip -qr "$dist/nexus-tms-chatgpt.zip" skills)
+          (cd plugins/nexus-tms && zip -qr "$dist/nexus-tms-chatgpt.zip" skills -x 'skills/create-load/*')
           echo "Built $(ls "$dist/skills" | wc -l | tr -d ' ') skill zips, nexus-instructions.md and nexus-tms-chatgpt.zip"
+
+      - name: Build and check the OpenAI submission archive
+        run: |
+          python3 -m pip install -r scripts/requirements-submission.txt
+          python3 scripts/package-submission.py
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          body: The ChatGPT plugin package, single skill zips and the instructions file for Gemini. Claude installs the plugin straight from this repository.
+          body: The ChatGPT plugin package, the OpenAI directory submission archive, single skill zips and the instructions file for Gemini. Claude installs the plugin straight from this repository.
           files: |
             dist/nexus-tms-chatgpt.zip
+            dist/nexus-tms-openai-submission-draft.zip
             dist/skills/*.zip
             dist/nexus-instructions.md
