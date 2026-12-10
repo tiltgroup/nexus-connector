@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -70,3 +72,8 @@ jobs:
             dist/nexus-tms-openai-submission-draft.zip
             dist/skills/*.zip
             dist/nexus-instructions.md
+
+      # The Claude directory reads the plugin from the root of its tracked branch, so that
+      # branch holds only plugins/nexus-tms. The split is deterministic: each release adds to it.
+      - name: Publish the claude-plugin branch
+        run: git push origin "$(git subtree split --prefix=plugins/nexus-tms HEAD):refs/heads/claude-plugin"
