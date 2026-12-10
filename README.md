@@ -12,7 +12,7 @@ Work with **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker** live t
 ## Before you start
 
 - You need a Nexus user account. The first time Claude uses the connector, sign in on the Nexus login page; Claude never sees your password.
-- An administrator in your company with the Manage Integrations permission must allow MCP connections for your company in Nexus.
+- An administrator in your company with the Manage Integrations permission must turn on assistant connections for your company in Nexus.
 
 ## How it behaves
 
