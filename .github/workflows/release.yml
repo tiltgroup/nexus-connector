@@ -40,7 +40,7 @@ jobs:
 
           EOF
 
-          for dir in skills/*/; do
+          for dir in plugins/nexus-tms/skills/*/; do
             name="$(basename "$dir")"
             (cd "$dir" && zip -qr "$dist/skills/$name.zip" .)
 
@@ -49,7 +49,9 @@ jobs:
             printf '\n' >> "$instructions"
           done
 
-          zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json skills assets LICENSE
+          # ChatGPT reads the skills from skills/ at the root of its package.
+          zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json assets LICENSE
+          (cd plugins/nexus-tms && zip -qr "$dist/nexus-tms-chatgpt.zip" skills)
           echo "Built $(ls "$dist/skills" | wc -l | tr -d ' ') skill zips, nexus-instructions.md and nexus-tms-chatgpt.zip"
 
       - name: Publish release

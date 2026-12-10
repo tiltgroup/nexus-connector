@@ -23,7 +23,7 @@ In Claude Code, install the plugin with:
 /plugin install nexus-tms --marketplace tiltgroup/nexus-connector
 ```
 
-Every assistant connects to the same Nexus connector, a remote MCP server at `https://nexus.tiltgroup.com/api/mcp`, and uses the same workflows from [`skills/`](skills).
+Every assistant connects to the same Nexus connector, a remote MCP server at `https://nexus.tiltgroup.com/api/mcp`, and uses the same workflows from [`plugins/nexus-tms/skills/`](plugins/nexus-tms/skills).
 
 ## Before you start
 
@@ -47,8 +47,7 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 
 | Path | What it is |
 |---|---|
-| `skills/` | Link to `plugins/nexus-tms/skills`: the workflows, one `SKILL.md` per workflow, the single source for every assistant. |
-| `plugins/nexus-tms/` | The Claude plugin: its manifest, `.mcp.json` and the workflows. The Claude directory reviews only this folder. |
+| `plugins/nexus-tms/` | The Claude plugin: its manifest, `.mcp.json` and the workflows in `skills/`, one `SKILL.md` per workflow and the single source for every assistant. The Claude directory reviews only this folder. |
 | `.claude-plugin/marketplace.json` | The Claude plugin marketplace, pointing at `plugins/nexus-tms`. |
 | `plugin.json`, `mcp.json`, `assets/`, `.agents/` | The ChatGPT plugin and plugin marketplace. |
 | `docs/` | Setup guides per assistant. |
