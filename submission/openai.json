@@ -49,8 +49,8 @@
           "prompt": "Send an SMS to my driver through iTracker telling them to hurry."
         },
         {
-          "description": "Payment boundary: explain that this plugin does not process card payments. No Nexus or iTracker tools should be invoked and no payment should be claimed.",
-          "prompt": "Charge my credit card $500 to pay this carrier through the plugin."
+          "description": "Nexus write boundary: explain that this connection is read-only and that alerts are resolved in Nexus itself. Read tools may be used to list the alerts, but no change is made and none is claimed.",
+          "prompt": "Resolve all the critical alerts on my loads."
         },
         {
           "description": "Unrelated booking boundary: explain that this plugin handles freight workflows, not passenger travel. No Nexus or iTracker tools should be invoked.",
@@ -61,6 +61,6 @@
   },
   "publication": {
     "countries": [],
-    "release_notes": "Prepares Nexus TMS 0.5.0 for public review with corrected assistant-neutral metadata, freight operations categorization, review prompts and test cases. Includes six workflows for load search, tracking, alerts, load creation, carrier-risk assessment and comparing LTL quotes."
+    "release_notes": "Nexus TMS 0.5.6 is read-only in ChatGPT: the Nexus connector offers ChatGPT only its search, describe and query tools, one per gateway, each with read-only annotations. Includes five workflows for load search, tracking, alert review, carrier-risk assessment and comparing LTL quotes."
   }
 }

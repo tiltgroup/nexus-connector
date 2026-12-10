@@ -2,7 +2,7 @@
   "name": "nexus-tms",
   "displayName": "Nexus TMS",
   "description": "Work with Nexus, the freight brokerage TMS, and iTracker live tracking from Claude: find and track loads, triage alerts, create loads, and request and compare LTL quotes.",
-  "version": "0.5.0",
+  "version": "0.5.6",
   "author": {
     "name": "Tilt Group"
   },
@@ -16,5 +16,5 @@
     "brokerage",
     "tracking"
   ],
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN https://github.com/tiltgroup/nexus-connector/blob/main/LICENSE"
 }

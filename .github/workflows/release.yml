@@ -13,25 +13,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install submission packaging dependencies
-        run: python3 -m pip install -r scripts/requirements-submission.txt
-
       - name: Build downloads
-        run: bash scripts/package.sh
+        shell: bash
+        run: |
+          set -euo pipefail
+          dist="$PWD/dist"
 
-      - name: Build and validate OpenAI submission archive
-        run: python3 scripts/package-submission.py
+          # Claude and ChatGPT read different manifests; a release must not ship them out of step.
+          chatgpt_version="$(jq -r .version plugin.json)"
+          claude_version="$(jq -r .version plugins/nexus-tms/.claude-plugin/plugin.json)"
+          if [ "$chatgpt_version" != "$claude_version" ]; then
+            echo "plugin.json is $chatgpt_version but plugins/nexus-tms/.claude-plugin/plugin.json is $claude_version" >&2
+            exit 1
+          fi
+
+          rm -rf "$dist"
+          mkdir -p "$dist/skills"
+
+          instructions="$dist/nexus-instructions.md"
+          cat > "$instructions" <<'EOF'
+          # Nexus workflows
+
+          You are connected to Nexus, a freight brokerage TMS, and iTracker live tracking through the Nexus connector. Every call runs as the signed-in user with that user's permissions. iTracker is read-only. Before any change in Nexus, state exactly what will change and wait for the user's explicit confirmation.
+
+          EOF
+
+          for dir in plugins/nexus-tms/skills/*/; do
+            name="$(basename "$dir")"
+            (cd "$dir" && zip -qr "$dist/skills/$name.zip" .)
+
+            # Drop the YAML frontmatter; the body is the instructions.
+            awk 'BEGIN { fm = 0 } NR == 1 && /^---$/ { fm = 1; next } fm && /^---$/ { fm = 0; next } !fm' "$dir/SKILL.md" >> "$instructions"
+            printf '\n' >> "$instructions"
+          done
+
+          # ChatGPT reads the skills from skills/ at the root of its package. It is read-only, so create-load is left out.
+          zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json assets LICENSE
+          (cd plugins/nexus-tms && zip -qr "$dist/nexus-tms-chatgpt.zip" skills -x 'skills/create-load/*')
+          echo "Built $(ls "$dist/skills" | wc -l | tr -d ' ') skill zips, nexus-instructions.md and nexus-tms-chatgpt.zip"
+
+      - name: Build and check the OpenAI submission archive
+        run: |
+          python3 -m pip install -r scripts/requirements-submission.txt
+          python3 scripts/package-submission.py
 
       - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" \
-            --title "$GITHUB_REF_NAME" \
-            --notes "The ChatGPT plugin package, OpenAI submission draft archive, single skill zips and the instructions file for Gemini. The submission draft still requires the review materials and checks documented in submission/STATUS.txt. Claude installs the plugin straight from this repository." \
-            dist/nexus-tms-chatgpt.zip dist/nexus-tms-openai-submission-draft.zip \
-            dist/skills/*.zip dist/nexus-instructions.md
+        uses: softprops/action-gh-release@v2
+        with:
+          body: The ChatGPT plugin package, the OpenAI directory submission archive, single skill zips and the instructions file for Gemini. Claude installs the plugin straight from this repository.
+          files: |
+            dist/nexus-tms-chatgpt.zip
+            dist/nexus-tms-openai-submission-draft.zip
+            dist/skills/*.zip
+            dist/nexus-instructions.md

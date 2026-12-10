@@ -23,3 +23,5 @@ description: Review and triage open shipment alerts and exceptions in Nexus — 
 Search the schema for the alert mutations to acknowledge, snooze or resolve alerts. Read their descriptions: some actions affect only the current user, while resolving notifies the people watching the load.
 
 Before any `nexus_mutate` call, list exactly which alerts will change and how, and wait for the user's explicit confirmation. Never resolve an alert on your own judgement.
+
+If this connection has no `nexus_mutate` tool, it is read-only (as in ChatGPT): list the alerts the user wants to change and the action for each, tell them to make the change in Nexus, and never say an alert was changed.

@@ -24,4 +24,4 @@ Nexus holds the load; iTracker holds its live tracking. Every call runs as the s
 
 Lead with the answer: where the load is, whether it is on time, and the ETA to the next stop, with times in the stop's local timezone. Then add the supporting detail: the last position and when it was recorded, the delay reason, and any open alerts. Say clearly when tracking data is stale or missing rather than guessing.
 
-iTracker is read-only here. To change anything on a load, use the Nexus tools and follow the confirmation rule in the create-load skill.
+iTracker is read-only here. To change anything on a load, use the Nexus tools and follow the confirmation rule in the create-load skill. If this connection has no `nexus_mutate` tool, it is read-only (as in ChatGPT): tell the user to make the change in Nexus.

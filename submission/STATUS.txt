@@ -7,7 +7,7 @@ Rebuild
   python3 scripts/package-submission.py
   Requires Python 3, PyYAML and Pillow.
   Output: dist/nexus-tms-openai-submission-draft.zip
-  Run after scripts/package.sh, which replaces dist/.
+  Run after the release workflow's build step, which replaces dist/.
   The v* tag release workflow installs these dependencies, runs both builders in
   order, and attaches this archive alongside the ordinary release downloads.
   submission/openai.json overlays extensions.com.openai in the public copy only.
@@ -20,10 +20,13 @@ Prepared
   Publisher: Tilt Group, confirmed by owner; verified Portal identity not checked.
   Countries: [] explicitly means no country restrictions, as requested.
   Commerce: false, based on owner's statement that no purchases/payments occur.
-  LTL booking is not offered: production allows no booking mutation, so the plugin only requests and compares quotes.
+  Read-only in ChatGPT (2026-12-10): OpenAI rejected 0.5.0 under rule 6.2b because
+  nexus_mutate could run any allowlisted mutation. Since nexus-api 2.65.2 the server
+  offers ChatGPT callers no nexus_mutate, so ChatGPT only searches, describes and queries.
+  The listing, docs and test cases describe a read-only app.
   Release notes, three review prompts, five positive and three negative case definitions
   are embedded in the generated plugin.json, not just this document.
-  Six existing skills and two PNG icons retained.
+  Five skills (create-load left out, ChatGPT can't create loads) and two PNG icons.
 
 Evidence and limitations
   PASS: authenticated Nexus and iTracker schema discovery through the installed connector.

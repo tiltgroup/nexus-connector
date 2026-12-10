@@ -15,6 +15,9 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / 'plugins/nexus-tms/skills'
+# ChatGPT is read-only, so it gets no skill that only makes changes.
+CHATGPT_SKILLS = sorted(d.name for d in SKILLS.iterdir() if d.is_dir() and d.name != 'create-load')
 
 
 def require(condition, message):
@@ -63,7 +66,7 @@ def validate(archive):
                 require(im.format == 'PNG' and im.width == im.height and minimum <= im.width <= 4096 and len(blob) <= 5 * 1024 * 1024, field)
                 im.verify()
         skills = [n for n in names if re.fullmatch(r'skills/[^/]+/SKILL.md', n)]
-        require(len(skills) == 6, 'Expected six skills')
+        require(sorted(PurePosixPath(n).parts[1] for n in skills) == CHATGPT_SKILLS, 'Expected the ChatGPT skills')
         seen = set()
         for name in skills:
             blob = z.read(name)
@@ -86,7 +89,7 @@ def validate(archive):
                 fields = ['description', 'prompt'] + (['tools_triggered','expected_behavior'] if kind == 'positive' else [])
                 require(all(isinstance(case.get(f), str) and case[f].strip() for f in fields), 'Case fields')
         require(ext['publication']['countries'] == [], 'Expected all-country targeting')
-        print(f'PASS: ZIP integrity, {len(names)} files, six skills, icons, listing lengths, one MCP server, five positive and three negative case definitions.')
+        print(f'PASS: ZIP integrity, {len(names)} files, {len(skills)} skills, icons, listing lengths, one MCP server, five positive and three negative case definitions.')
         for field in ['websiteURL','supportURL','privacyPolicyURL','termsOfServiceURL']:
             if not interface.get(field):
                 print(f'INCOMPLETE: {field}')
@@ -105,14 +108,14 @@ def main():
         archive = Path(temp) / output.name
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
             z.writestr('plugin.json', json.dumps(manifest, indent=2) + '\n')
-            sources = [ROOT / 'mcp.json', ROOT / 'LICENSE']
-            for directory in ['skills', 'assets']:
-                sources.extend(sorted((ROOT / directory).rglob('*')))
-            for path in sources:
-                relative = path.relative_to(ROOT)
-                require(not path.is_symlink(), f'Symlink: {relative}')
-                if path.is_file() and not any(p.startswith('.') for p in relative.parts):
-                    z.write(path, relative.as_posix())
+            sources = [(ROOT / 'mcp.json', 'mcp.json'), (ROOT / 'LICENSE', 'LICENSE')]
+            sources += [(path, path.relative_to(ROOT).as_posix()) for path in sorted((ROOT / 'assets').rglob('*'))]
+            for name in CHATGPT_SKILLS:
+                sources += [(path, 'skills/' + path.relative_to(SKILLS).as_posix()) for path in sorted((SKILLS / name).rglob('*'))]
+            for path, arcname in sources:
+                require(not path.is_symlink(), f'Symlink: {arcname}')
+                if path.is_file() and not any(p.startswith('.') for p in PurePosixPath(arcname).parts):
+                    z.write(path, arcname)
         validate(archive)
         output.write_bytes(archive.read_bytes())
     print(output)
