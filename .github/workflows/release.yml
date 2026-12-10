@@ -23,9 +23,9 @@ jobs:
 
           # Claude and ChatGPT read different manifests; a release must not ship them out of step.
           chatgpt_version="$(jq -r .version plugin.json)"
-          claude_version="$(jq -r .version .claude-plugin/plugin.json)"
+          claude_version="$(jq -r .version plugins/nexus-tms/.claude-plugin/plugin.json)"
           if [ "$chatgpt_version" != "$claude_version" ]; then
-            echo "plugin.json is $chatgpt_version but .claude-plugin/plugin.json is $claude_version" >&2
+            echo "plugin.json is $chatgpt_version but plugins/nexus-tms/.claude-plugin/plugin.json is $claude_version" >&2
             exit 1
           fi
 

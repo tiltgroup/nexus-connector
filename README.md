@@ -47,8 +47,9 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 
 | Path | What it is |
 |---|---|
-| `skills/` | The workflows, one `SKILL.md` per workflow. The single source for every assistant. |
-| `.claude-plugin/`, `.mcp.json` | The Claude plugin and plugin marketplace. |
+| `skills/` | Link to `plugins/nexus-tms/skills`: the workflows, one `SKILL.md` per workflow, the single source for every assistant. |
+| `plugins/nexus-tms/` | The Claude plugin: its manifest, `.mcp.json` and the workflows. The Claude directory reviews only this folder. |
+| `.claude-plugin/marketplace.json` | The Claude plugin marketplace, pointing at `plugins/nexus-tms`. |
 | `plugin.json`, `mcp.json`, `assets/`, `.agents/` | The ChatGPT plugin and plugin marketplace. |
 | `docs/` | Setup guides per assistant. |
 | `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, one zip per skill, and one instructions file for Gemini. |
