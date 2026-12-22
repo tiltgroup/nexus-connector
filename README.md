@@ -15,6 +15,7 @@ Connect your AI assistant to **Nexus**, the freight brokerage TMS, and **iTracke
 |---|---|---|---|
 | Claude (web, desktop, Claude Code) | Pilot | You, or your Claude organization owner | [Claude](docs/claude.md) |
 | ChatGPT (paid plans) | Pilot, read-only | You, or your ChatGPT workspace admin | [ChatGPT](docs/chatgpt.md) |
+| Grok Bot | Planned | You, or your Grok team admin | [Grok](docs/grok.md) |
 | Gemini Enterprise | Planned | Your Gemini Enterprise admin | [Gemini](docs/gemini.md) |
 
 In Claude Code, install the plugin with:
@@ -57,7 +58,7 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 | `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). |
 | `docs/` | Setup guides per assistant. |
 | `.github/workflows/release-grok.yml` | Publishes the `grok-plugin` branch on each `grok-v*` tag. Claude and ChatGPT are not touched. |
-| `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, the OpenAI submission archive, one zip per skill, and one instructions file for Gemini. |
+| `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, the OpenAI submission archive, one zip per skill, and one instructions file for Gemini and Grok. |
 
 Each [release](https://github.com/tiltgroup/nexus-connector/releases) has those downloads attached, so nobody has to build anything.
 
