@@ -1,0 +1,38 @@
+name: Release Grok plugin
+
+# Separate from release.yml: a new Claude or ChatGPT version needs a new directory review.
+on:
+  push:
+    tags: ["grok-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the version and the skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version plugins/nexus-tms-grok/.cursor-plugin/plugin.json)"
+          if [ "$GITHUB_REF_NAME" != "grok-v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME but the plugin version is $version" >&2
+            exit 1
+          fi
+
+          # Grok's skills are read-only copies. When a shared skill changes, carry the change over,
+          # then refresh the checksums as described in the README.
+          if ! sha256sum --check --quiet scripts/grok-skill-sources.sha256; then
+            echo "A shared skill changed since its Grok copy was last reviewed" >&2
+            exit 1
+          fi
+
+      # The branch holds only plugins/nexus-tms-grok, so everything on it is MIT-licensed.
+      - name: Publish the grok-plugin branch
+        run: git push origin "$(git subtree split --prefix=plugins/nexus-tms-grok HEAD):refs/heads/grok-plugin"
