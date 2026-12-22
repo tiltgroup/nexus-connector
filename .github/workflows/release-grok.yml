@@ -26,10 +26,9 @@ jobs:
             exit 1
           fi
 
-          # Grok's skills are read-only copies. When a shared skill changes, carry the change over,
-          # then refresh the checksums as described in the README.
-          if ! sha256sum --check --quiet scripts/grok-skill-sources.sha256; then
-            echo "A shared skill changed since its Grok copy was last reviewed" >&2
+          # Grok can't read files outside its plugin folder, so it has its own copy of the shared skills.
+          if ! diff -r plugins/nexus-tms/skills plugins/nexus-tms-grok/skills; then
+            echo "The Grok skills differ from the shared ones; copy them over as described in the README" >&2
             exit 1
           fi
 

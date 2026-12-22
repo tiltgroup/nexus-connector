@@ -1,6 +1,6 @@
 ---
 name: triage-alerts
-description: Review and triage open shipment alerts and exceptions in Nexus — delays, lost tracking signal, off-route trucks, missing documents, detention, claims and similar. Use when the user asks what needs attention, which loads have problems, or which alerts to acknowledge, snooze or resolve.
+description: Review and triage open shipment alerts and exceptions in Nexus — delays, lost tracking signal, off-route trucks, missing documents, detention, claims and similar. Use when the user asks what needs attention, which loads have problems, or wants to acknowledge, snooze or resolve alerts.
 ---
 
 # Triage exceptions and alerts
@@ -18,6 +18,10 @@ description: Review and triage open shipment alerts and exceptions in Nexus — 
 - For each item give: what happened, how long it has been open, the likely next step (call the carrier, update the customer, request documents) and who would normally own it.
 - Keep the summary short: the user wants a work queue, not a report.
 
-## 3. Acting on alerts
+## 3. Act on alerts (changes data)
 
-This connection is read-only. When the user wants to acknowledge, snooze or resolve alerts, list those alerts and the action for each, and tell them to make the change in Nexus. Never say an alert was changed.
+Search the schema for the alert mutations to acknowledge, snooze or resolve alerts. Read their descriptions: some actions affect only the current user, while resolving notifies the people watching the load.
+
+Before any `nexus_mutate` call, list exactly which alerts will change and how, and wait for the user's explicit confirmation. Never resolve an alert on your own judgement.
+
+If this connection has no `nexus_mutate` tool, it is read-only (as in ChatGPT): list the alerts the user wants to change and the action for each, tell them to make the change in Nexus, and never say an alert was changed.
