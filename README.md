@@ -53,16 +53,21 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 | `plugins/nexus-tms-chatgpt/` | The ChatGPT plugin. Its package takes the skills from `plugins/nexus-tms/skills`, leaving out create-load. |
 | `plugins/nexus-tms-grok/` | The Grok plugin, under the MIT License. Its skills are read-only copies of the shared ones (see below). |
 | `.cursor-plugin/marketplace.json` | The Grok plugin marketplace, pointing at `plugins/nexus-tms-grok`. |
-| `grok-plugin` branch | Built from `plugins/nexus-tms-grok` on each release. Don't edit it by hand. |
+| `grok-plugin` branch | Built from `plugins/nexus-tms-grok` on each `grok-v*` tag. Don't edit it by hand. |
 | `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). |
 | `docs/` | Setup guides per assistant. |
+| `.github/workflows/release-grok.yml` | Publishes the `grok-plugin` branch on each `grok-v*` tag. Claude and ChatGPT are not touched. |
 | `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, the OpenAI submission archive, one zip per skill, and one instructions file for Gemini. |
 
 Each [release](https://github.com/tiltgroup/nexus-connector/releases) has those downloads attached, so nobody has to build anything.
 
+### Releasing
+
+Claude and ChatGPT share a version and are released with a `v*` tag. A new version of either needs a new directory review, so Grok has its own version: raise it in `plugins/nexus-tms-grok/.cursor-plugin/plugin.json`, then tag `grok-v<version>`.
+
 ### Changing a shared skill
 
-Grok reads its own copies of the skills, reworded for read-only use. After changing a skill in `plugins/nexus-tms/skills/` that Grok also has, carry the change over to `plugins/nexus-tms-grok/skills/` (`quote-and-book` is called `compare-quotes` there), then record that you did. The release stops if this is skipped.
+Grok reads its own copies of the skills, reworded for read-only use. After changing a skill in `plugins/nexus-tms/skills/` that Grok also has, carry the change over to `plugins/nexus-tms-grok/skills/` (`quote-and-book` is called `compare-quotes` there), then record that you did. The Grok release stops if this is skipped.
 
 ```bash
 shasum -a 256 plugins/nexus-tms/skills/{assess-carrier-risk,find-loads,quote-and-book,track-load,triage-alerts}/SKILL.md > scripts/grok-skill-sources.sha256

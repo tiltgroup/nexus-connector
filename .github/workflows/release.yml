@@ -25,19 +25,11 @@ jobs:
           set -euo pipefail
           dist="$PWD/dist"
 
-          # Each assistant reads its own manifest; a release must not ship them out of step.
+          # Claude and ChatGPT read different manifests; a release must not ship them out of step.
           chatgpt_version="$(jq -r .version plugins/nexus-tms-chatgpt/plugin.json)"
-          grok_version="$(jq -r .version plugins/nexus-tms-grok/.cursor-plugin/plugin.json)"
           claude_version="$(jq -r .version plugins/nexus-tms/.claude-plugin/plugin.json)"
-          if [ "$chatgpt_version" != "$claude_version" ] || [ "$grok_version" != "$claude_version" ]; then
-            echo "Versions differ: Claude $claude_version, ChatGPT $chatgpt_version, Grok $grok_version" >&2
-            exit 1
-          fi
-
-          # Grok's skills are read-only copies. When a shared skill changes, carry the change over,
-          # then refresh the checksums as described in the README.
-          if ! sha256sum --check --quiet scripts/grok-skill-sources.sha256; then
-            echo "A shared skill changed since its Grok copy was last reviewed" >&2
+          if [ "$chatgpt_version" != "$claude_version" ]; then
+            echo "The ChatGPT plugin is $chatgpt_version but the Claude plugin is $claude_version" >&2
             exit 1
           fi
 
@@ -85,7 +77,3 @@ jobs:
       # branch holds only plugins/nexus-tms. The split is deterministic: each release adds to it.
       - name: Publish the claude-plugin branch
         run: git push origin "$(git subtree split --prefix=plugins/nexus-tms HEAD):refs/heads/claude-plugin"
-
-      # Same for Grok: a branch holding only plugins/nexus-tms-grok, with nothing but MIT-licensed files.
-      - name: Publish the grok-plugin branch
-        run: git push origin "$(git subtree split --prefix=plugins/nexus-tms-grok HEAD):refs/heads/grok-plugin"
