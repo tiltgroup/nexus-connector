@@ -25,11 +25,19 @@ jobs:
           set -euo pipefail
           dist="$PWD/dist"
 
-          # Claude and ChatGPT read different manifests; a release must not ship them out of step.
-          chatgpt_version="$(jq -r .version plugin.json)"
+          # Each assistant reads its own manifest; a release must not ship them out of step.
+          chatgpt_version="$(jq -r .version plugins/nexus-tms-chatgpt/plugin.json)"
+          grok_version="$(jq -r .version plugins/nexus-tms-grok/.cursor-plugin/plugin.json)"
           claude_version="$(jq -r .version plugins/nexus-tms/.claude-plugin/plugin.json)"
-          if [ "$chatgpt_version" != "$claude_version" ]; then
-            echo "plugin.json is $chatgpt_version but plugins/nexus-tms/.claude-plugin/plugin.json is $claude_version" >&2
+          if [ "$chatgpt_version" != "$claude_version" ] || [ "$grok_version" != "$claude_version" ]; then
+            echo "Versions differ: Claude $claude_version, ChatGPT $chatgpt_version, Grok $grok_version" >&2
+            exit 1
+          fi
+
+          # Grok's skills are read-only copies. When a shared skill changes, carry the change over,
+          # then refresh the checksums as described in the README.
+          if ! sha256sum --check --quiet scripts/grok-skill-sources.sha256; then
+            echo "A shared skill changed since its Grok copy was last reviewed" >&2
             exit 1
           fi
 
@@ -54,7 +62,7 @@ jobs:
           done
 
           # ChatGPT reads the skills from skills/ at the root of its package. It is read-only, so create-load is left out.
-          zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json assets LICENSE
+          (cd plugins/nexus-tms-chatgpt && zip -qr "$dist/nexus-tms-chatgpt.zip" plugin.json mcp.json assets LICENSE)
           (cd plugins/nexus-tms && zip -qr "$dist/nexus-tms-chatgpt.zip" skills -x 'skills/create-load/*')
           echo "Built $(ls "$dist/skills" | wc -l | tr -d ' ') skill zips, nexus-instructions.md and nexus-tms-chatgpt.zip"
 
@@ -77,3 +85,7 @@ jobs:
       # branch holds only plugins/nexus-tms. The split is deterministic: each release adds to it.
       - name: Publish the claude-plugin branch
         run: git push origin "$(git subtree split --prefix=plugins/nexus-tms HEAD):refs/heads/claude-plugin"
+
+      # Same for Grok: a branch holding only plugins/nexus-tms-grok, with nothing but MIT-licensed files.
+      - name: Publish the grok-plugin branch
+        run: git push origin "$(git subtree split --prefix=plugins/nexus-tms-grok HEAD):refs/heads/grok-plugin"
