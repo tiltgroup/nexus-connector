@@ -1,6 +1,6 @@
 {
   "name": "nexus-tms",
-  "version": "0.5.10",
+  "version": "0.1.0",
   "description": "Ask about your freight loads in Nexus and iTracker: find and track loads, review alerts, check carriers for risk and compare LTL quotes. Read-only.",
   "author": {
     "name": "Tilt Group"
