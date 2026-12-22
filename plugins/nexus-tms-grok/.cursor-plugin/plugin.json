@@ -1,0 +1,13 @@
+{
+  "name": "nexus-tms",
+  "version": "0.1.0",
+  "description": "Ask about your freight loads in Nexus and iTracker: find and track loads, review alerts, check carriers for risk and compare LTL quotes. Read-only.",
+  "author": {
+    "name": "Tilt Group"
+  },
+  "homepage": "https://tilt.ai",
+  "repository": "https://github.com/tiltgroup/nexus-connector",
+  "license": "MIT",
+  "keywords": ["nexus tms", "itracker", "tilt group", "freight brokerage"],
+  "logo": "assets/logo.png"
+}

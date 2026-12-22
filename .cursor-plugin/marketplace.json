@@ -1,0 +1,16 @@
+{
+  "name": "nexus-connector",
+  "owner": {
+    "name": "Tilt Group"
+  },
+  "metadata": {
+    "description": "Grok plugin for Nexus and iTracker by Tilt Group."
+  },
+  "plugins": [
+    {
+      "name": "nexus-tms",
+      "source": "plugins/nexus-tms-grok",
+      "description": "Find and track freight loads, review alerts, check carriers and compare LTL quotes in Nexus and iTracker. Read-only."
+    }
+  ]
+}

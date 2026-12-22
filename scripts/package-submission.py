@@ -16,6 +16,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'plugins/nexus-tms/skills'
+CHATGPT = ROOT / 'plugins/nexus-tms-chatgpt'
 # ChatGPT is read-only, so it gets no skill that only makes changes.
 CHATGPT_SKILLS = sorted(d.name for d in SKILLS.iterdir() if d.is_dir() and d.name != 'create-load')
 
@@ -99,7 +100,7 @@ def validate(archive):
 
 
 def main():
-    manifest = json.loads((ROOT / 'plugin.json').read_text())
+    manifest = json.loads((CHATGPT / 'plugin.json').read_text())
     merge(manifest['extensions']['com.openai'], json.loads((ROOT / 'submission/openai.json').read_text()))
     output = ROOT / 'dist/nexus-tms-openai-submission-draft.zip'
     output.parent.mkdir(exist_ok=True)
@@ -108,8 +109,8 @@ def main():
         archive = Path(temp) / output.name
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
             z.writestr('plugin.json', json.dumps(manifest, indent=2) + '\n')
-            sources = [(ROOT / 'mcp.json', 'mcp.json'), (ROOT / 'LICENSE', 'LICENSE')]
-            sources += [(path, path.relative_to(ROOT).as_posix()) for path in sorted((ROOT / 'assets').rglob('*'))]
+            sources = [(CHATGPT / 'mcp.json', 'mcp.json'), (CHATGPT / 'LICENSE', 'LICENSE')]
+            sources += [(path, path.relative_to(CHATGPT).as_posix()) for path in sorted((CHATGPT / 'assets').rglob('*'))]
             for name in CHATGPT_SKILLS:
                 sources += [(path, 'skills/' + path.relative_to(SKILLS).as_posix()) for path in sorted((SKILLS / name).rglob('*'))]
             for path, arcname in sources:

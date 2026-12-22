@@ -8,5 +8,8 @@ No other right to use, copy, modify, merge, publish, distribute, sublicense
 or sell any part of this repository is granted without the prior written
 permission of Tilt Group.
 
+Exception: the contents of plugins/nexus-tms-grok are licensed under the MIT
+License in that directory instead.
+
 THE CONTENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED.
