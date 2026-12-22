@@ -10,7 +10,7 @@
     {
       "name": "nexus-tms",
       "source": "plugins/nexus-tms-grok",
-      "description": "Find and track freight loads, review alerts, check carriers and compare LTL quotes in Nexus and iTracker. Read-only."
+      "description": "Find and track freight loads, triage alerts, check carriers, create loads, and request and compare LTL quotes in Nexus and iTracker."
     }
   ]
 }

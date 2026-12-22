@@ -1,14 +1,15 @@
 # Nexus TMS for Grok
 
-Ask Grok about your loads in **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker**, its live driver-tracking app.
+Work with your loads in **Nexus**, Tilt Group's freight brokerage TMS, and **iTracker**, its live driver-tracking app.
 
 - **Find loads** by status, customer, carrier, lane, dates or open alerts.
 - **Track a load:** its live position, ETA and delays.
-- **Triage alerts:** which loads need attention, by severity.
+- **Triage alerts:** which loads need attention, by severity; acknowledge, snooze or resolve them.
 - **Check a carrier** for signs of fraud, double brokering or cargo-theft risk.
-- **Compare quotes:** LTL quotes already requested in Nexus, lane pricing and historical rates.
+- **Create a load** from the details you give, or from a pasted rate confirmation or order email.
+- **Request and compare LTL quotes,** and look up lane pricing and historical rates. Booking a quote stays in Nexus.
 
-The plugin only reads. Make changes in Nexus itself.
+The plugin tells Grok to show you exactly what will change, and to wait for your yes, before it changes anything in Nexus. Check that summary before you agree. iTracker is read-only.
 
 ## Before you start
 
@@ -31,6 +32,7 @@ The plugin contains no scripts, hooks or commands.
 - "Which of my loads have critical alerts right now?"
 - "Show me loads picking up tomorrow that still have no carrier."
 - "Where is my most recent load, and will it make its delivery appointment?"
+- "Create a load from this rate confirmation."
 
 ## License
 

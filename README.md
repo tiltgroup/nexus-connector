@@ -51,7 +51,7 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 | `.claude-plugin/marketplace.json` | The Claude plugin marketplace, pointing at `plugins/nexus-tms`. |
 | `claude-plugin` branch | Built from `plugins/nexus-tms` on each release; the Claude directory submission tracks it. Don't edit it by hand. |
 | `plugins/nexus-tms-chatgpt/` | The ChatGPT plugin. Its package takes the skills from `plugins/nexus-tms/skills`, leaving out create-load. |
-| `plugins/nexus-tms-grok/` | The Grok plugin, under the MIT License. Its skills are read-only copies of the shared ones (see below). |
+| `plugins/nexus-tms-grok/` | The Grok plugin, under the MIT License. Its skills are copies of the shared ones (see below). |
 | `.cursor-plugin/marketplace.json` | The Grok plugin marketplace, pointing at `plugins/nexus-tms-grok`. |
 | `grok-plugin` branch | Built from `plugins/nexus-tms-grok` on each `grok-v*` tag. Don't edit it by hand. |
 | `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). |
@@ -67,10 +67,10 @@ Claude and ChatGPT share a version and are released with a `v*` tag. A new versi
 
 ### Changing a shared skill
 
-Grok reads its own copies of the skills, reworded for read-only use. After changing a skill in `plugins/nexus-tms/skills/` that Grok also has, carry the change over to `plugins/nexus-tms-grok/skills/` (`quote-and-book` is called `compare-quotes` there), then record that you did. The Grok release stops if this is skipped.
+Grok can't read files outside its plugin folder, so `plugins/nexus-tms-grok/skills/` is a copy of `plugins/nexus-tms/skills/`. After changing a shared skill, copy it over. The Grok release stops if the two differ.
 
 ```bash
-shasum -a 256 plugins/nexus-tms/skills/{assess-carrier-risk,find-loads,quote-and-book,track-load,triage-alerts}/SKILL.md > scripts/grok-skill-sources.sha256
+rsync -a --delete plugins/nexus-tms/skills/ plugins/nexus-tms-grok/skills/
 ```
 
 ## Privacy and support
