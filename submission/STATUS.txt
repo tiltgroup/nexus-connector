@@ -15,7 +15,7 @@ Rebuild
   Local validation checks the resulting archive. It is not the official Portal validator.
 
 Prepared
-  Assistant-neutral root description; identity and version remain nexus-tms 0.5.0.
+  Assistant-neutral root description; the identity remains nexus-tms.
   Public category: Business & Operations.
   Publisher: Tilt Group, confirmed by owner; verified Portal identity not checked.
   Countries: [] explicitly means no country restrictions, as requested.
@@ -27,6 +27,16 @@ Prepared
   Release notes, three review prompts, five positive and three negative case definitions
   are embedded in the generated plugin.json, not just this document.
   Five skills (create-load left out, ChatGPT can't create loads) and two PNG icons.
+  One tool per lookup (2026-12-29): OpenAI rejected 0.5.8 under 6.2b again, because itracker_query
+  could read chats, messages and document waiver requests. The rule bans discovery plus a generic
+  executor even when read-only. 0.6.0 therefore signs in with its own client, ai-chatgpt-directory,
+  which nexus-api gives 26 fixed lookups and no search, describe or query tool. They come from the
+  queries marked "Tool:" in nexus-api app/Domains/AiAgent/ReadyQueries; the approved definitions are
+  tests/Feature/Domains/AiAgent/Mcp/Fixtures/chatgpt_directory_tools.json there. A change to that
+  file means a new submission.
+  submission/mcp.json and submission/skills belong to the directory plugin only. The package users
+  upload by hand still uses ai-chatgpt and the shared skills.
+  The version is VERSION in scripts/package-submission.py, separate from the Claude plugin's.
 
 Evidence and limitations
   PASS: authenticated Nexus and iTracker schema discovery through the installed connector.
@@ -37,10 +47,8 @@ Evidence and limitations
   setup requirements, not records claimed to exist. Resolve actual lookup fields,
   create or identify dedicated demo records, rehearse, then update expectations.
   No operational records were queried or changed during this preparation.
-  MCP tool annotations: UNVERIFIED. This repository contains no server source;
-  available tool metadata does not expose the three annotation booleans.
-  Inspect tools/list on the server for readOnlyHint, openWorldHint and destructiveHint
-  on every tool. Correct server annotations at their source if needed.
+  MCP tool annotations: checked by nexus-api's NexusMcpServerTest on every directory tool
+  (read-only, not destructive, not open world). Still confirm them in the Portal's import.
   Shell endpoint probe could not resolve the host in the restricted environment;
   installed connector schema discovery succeeded. Portal OAuth remains untested.
 

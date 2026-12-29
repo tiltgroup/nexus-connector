@@ -54,7 +54,7 @@ To disconnect your assistant, remove the Nexus connector in its settings (in Cla
 | `plugins/nexus-tms-grok/` | The Grok plugin, under the MIT License. Its skills are copies of the shared ones (see below). |
 | `.cursor-plugin/marketplace.json` | The Grok plugin marketplace, pointing at `plugins/nexus-tms-grok`. |
 | `grok-plugin` branch | Built from `plugins/nexus-tms-grok` on each `grok-v*` tag. Don't edit it by hand. |
-| `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). |
+| `scripts/`, `submission/` | Builds and checks the OpenAI directory submission (`submission/STATUS.txt`). It has its own version, sign-in client and skills, because the directory allows only one tool per lookup. |
 | `docs/` | Setup guides per assistant. |
 | `.github/workflows/release-grok.yml` | Publishes the `grok-plugin` branch on each `grok-v*` tag. Claude and ChatGPT are not touched. |
 | `.github/workflows/release.yml` | Builds the downloads on each `v*` tag: the ChatGPT plugin package, the OpenAI submission archive, one zip per skill, and one instructions file for Gemini. |
