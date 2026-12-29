@@ -66,7 +66,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          body: The ChatGPT plugin package, the OpenAI directory submission archive, single skill zips and the instructions file for Gemini. Claude installs the plugin straight from this repository.
+          body: The ChatGPT plugin package, the OpenAI directory submission archive, single skill zips and the instructions file for Gemini and Grok. Claude installs the plugin straight from this repository.
           files: |
             dist/nexus-tms-chatgpt.zip
             dist/nexus-tms-openai-submission-draft.zip
