@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "nexus": {
+      "type": "streamable-http",
+      "url": "https://nexus.tiltgroup.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "ai-chatgpt-directory",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "authorizationServerBase": "https://sso.tiltgroup.com/realms/master",
+            "authorizationUrl": "https://sso.tiltgroup.com/realms/master/protocol/openid-connect/auth",
+            "tokenUrl": "https://sso.tiltgroup.com/realms/master/protocol/openid-connect/token",
+            "resource": "https://nexus.tiltgroup.com/api/mcp",
+            "baseScopes": [
+              "openid",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

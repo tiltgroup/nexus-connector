@@ -15,10 +15,15 @@ import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / 'plugins/nexus-tms/skills'
+# The directory plugin signs in with its own client and gets one tool per lookup, so it has its own
+# version, mcp.json and skills; the package a user uploads by hand keeps the shared ones.
+VERSION = '0.6.0'
+SUBMISSION = ROOT / 'submission'
+SKILLS = SUBMISSION / 'skills'
 CHATGPT = ROOT / 'plugins/nexus-tms-chatgpt'
-# ChatGPT is read-only, so it gets no skill that only makes changes.
-CHATGPT_SKILLS = sorted(d.name for d in SKILLS.iterdir() if d.is_dir() and d.name != 'create-load')
+CHATGPT_SKILLS = sorted(d.name for d in SKILLS.iterdir() if d.is_dir())
+# Tools the directory plugin doesn't have: rule 6.2b refuses a tool that runs any query.
+GENERIC_TOOLS = re.compile(r'\b(?:nexus|itracker|analytics)_(?:query|mutate|search_schema|describe_types)\b|\bschema\b', re.I)
 
 
 def require(condition, message):
@@ -77,18 +82,21 @@ def validate(archive):
             meta = yaml.safe_load(parts[1])
             require(meta['name'] == PurePosixPath(name).parts[1] and meta['name'] not in seen, 'Skill name')
             require(isinstance(meta['description'], str) and meta['description'].strip() and parts[2].strip(), 'Skill description/body')
+            require(not GENERIC_TOOLS.search(blob.decode('utf-8')), f'{name} mentions a tool the directory plugin lacks')
             seen.add(meta['name'])
         mcp = json.loads(z.read('mcp.json'))
         require(mcp['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json', 'MCP schema')
         require(len(mcp['mcpServers']) == 1, 'Review cases require exactly one MCP server')
         nexus = mcp['mcpServers']['nexus']
         require(nexus['type'] == 'streamable-http' and nexus['url'] == 'https://nexus.tiltgroup.com/api/mcp', 'MCP endpoint/transport')
+        require(nexus['extensions']['com.openai']['auth']['client']['clientId'] == 'ai-chatgpt-directory', 'The directory needs its own sign-in client')
         cases = ext['review']['test_cases']
         for kind, count in [('positive',5), ('negative',3)]:
             require(len(cases[kind]) == count, f'{kind} case count')
             for case in cases[kind]:
                 fields = ['description', 'prompt'] + (['tools_triggered','expected_behavior'] if kind == 'positive' else [])
                 require(all(isinstance(case.get(f), str) and case[f].strip() for f in fields), 'Case fields')
+                require(not GENERIC_TOOLS.search(' '.join(case[f] for f in fields)), 'A review case names a tool the directory plugin lacks')
         require(ext['publication']['countries'] == [], 'Expected all-country targeting')
         print(f'PASS: ZIP integrity, {len(names)} files, {len(skills)} skills, icons, listing lengths, one MCP server, five positive and three negative case definitions.')
         for field in ['websiteURL','supportURL','privacyPolicyURL','termsOfServiceURL']:
@@ -101,7 +109,8 @@ def validate(archive):
 
 def main():
     manifest = json.loads((CHATGPT / 'plugin.json').read_text())
-    merge(manifest['extensions']['com.openai'], json.loads((ROOT / 'submission/openai.json').read_text()))
+    manifest['version'] = VERSION
+    merge(manifest['extensions']['com.openai'], json.loads((SUBMISSION / 'openai.json').read_text()))
     output = ROOT / 'dist/nexus-tms-openai-submission-draft.zip'
     output.parent.mkdir(exist_ok=True)
     # Build separately and replace only after the resulting archive passes checks.
@@ -109,7 +118,7 @@ def main():
         archive = Path(temp) / output.name
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
             z.writestr('plugin.json', json.dumps(manifest, indent=2) + '\n')
-            sources = [(CHATGPT / 'mcp.json', 'mcp.json'), (CHATGPT / 'LICENSE', 'LICENSE')]
+            sources = [(SUBMISSION / 'mcp.json', 'mcp.json'), (CHATGPT / 'LICENSE', 'LICENSE')]
             sources += [(path, path.relative_to(CHATGPT).as_posix()) for path in sorted((CHATGPT / 'assets').rglob('*'))]
             for name in CHATGPT_SKILLS:
                 sources += [(path, 'skills/' + path.relative_to(SKILLS).as_posix()) for path in sorted((SKILLS / name).rglob('*'))]
